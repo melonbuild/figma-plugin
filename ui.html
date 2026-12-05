@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MelonBuild - Figma to Code</title>
+  <style>
+    :root{color-scheme:dark;--ink:#eef3ea;--muted:#a1afa2;--gold:#f2d47e;--leaf:#a6dc6e;--line:rgba(226,240,220,.13);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#080d0a;color:var(--ink)}
+    body{background:radial-gradient(ellipse 420px 310px at 78% 20%,rgba(166,220,110,.13),transparent 72%),radial-gradient(ellipse 320px 300px at 10% 90%,rgba(242,212,126,.10),transparent 75%),#080d0a}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(220px circle at var(--pointer-x,50%) var(--pointer-y,35%),rgba(166,220,110,.12),rgba(242,212,126,.035) 38%,transparent 72%);opacity:var(--pointer-opacity,0);transition:opacity .45s ease;z-index:0}
+    #ambient{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+    .page{position:relative;min-height:500px;padding:27px 30px 24px;display:flex;flex-direction:column}
+    .brand{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;letter-spacing:-.35px}.brand svg{width:30px;height:30px}
+    .brand span:last-child{color:var(--gold)}
+    main{padding-top:28px;flex:1}.eyebrow{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.16em;font-weight:700;color:var(--leaf)}.dot{width:6px;height:6px;border-radius:50%;background:var(--leaf);box-shadow:0 0 12px rgba(166,220,110,.6)}
+    h1{font-size:27px;line-height:1.3;letter-spacing:-1px;margin:14px 0 9px;font-weight:700}h1 span{color:var(--gold)}
+    .description{margin:0;color:var(--muted);font-size:12.5px;line-height:1.75}
+    form{margin-top:24px}label{display:block;font-size:12px;font-weight:600;margin-bottom:10px;color:#dbe5d8}.field{position:relative}
+    input{width:100%;height:48px;padding:0 13px;border:1px solid rgba(226,240,220,.18);border-radius:9px;background:#101812;color:var(--ink);font:inherit;font-size:12px;outline:none;transition:border-color .2s,box-shadow .2s}input::placeholder{color:#718076}input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,212,126,.09)}input[aria-invalid=true]{border-color:#f2a57c}
+    .hint,.error{font-size:11px;line-height:1.6;margin:9px 0 0}.hint{color:#849388}.error{color:#f2a57c}.error:empty{display:none}
+    button{position:relative;margin-top:18px;width:100%;height:52px;padding:0;border:1px solid rgba(242,212,126,.48);border-radius:13px;background:transparent;color:#f7e5b2;font:inherit;font-size:13px;font-weight:650;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .5s ease,color .5s ease}
+    button:is(:hover,:focus-visible){border-color:#f5df9a;color:#fff4d2}
+    button:active .label{transform:scale(.97)}button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+    .label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;line-height:1;text-shadow:0 1px 8px #080d0a;transition:transform .2s ease}
+    .arrow{display:inline-block;width:18px;height:18px;transition:transform .5s ease}button:is(:hover,:focus-visible) .arrow{transform:translateX(3px)}
+    .flow-note{margin:12px 0 0;color:var(--muted);font-size:11px;line-height:1.8}.flow-note a{margin-left:5px;color:var(--gold);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.flow-note a:hover{color:#fff4d2}.flow-note a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+    @media (max-width:340px){.page{padding-left:20px;padding-right:20px}h1{font-size:24px}}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}body::before,#ambient{display:none}button:is(:hover,:focus-visible) .arrow{transform:none}}
+  </style>
+</head>
+<body>
+  <canvas id="ambient" aria-hidden="true"></canvas>
+  <div class="page">
+    <header class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="skin" cx="38%" cy="34%" r="78%"><stop stop-color="#fffdf0"/><stop offset=".5" stop-color="#fbf0c6"/><stop offset="1" stop-color="#ecd58a"/></radialGradient></defs><g transform="rotate(-8 32 38)"><path d="M32 20.5C35 18.5 41 18 47 20.5C54 23.5 57.5 30 57.5 37.5C57.5 48 46.5 55.5 32 55.5C17.5 55.5 6.5 48 6.5 37.5C6.5 30 10 23.5 17 20.5C23 18 29 18.5 32 20.5Z" fill="url(#skin)" stroke="#6f6a2e" stroke-width="2.6"/><path d="M32 22C24 30 23 45 30 54M32 22C40 30 41 45 34 54" fill="none" stroke="#eedb9c"/><path d="M32 21C32 18 32.5 16 34 14.5" fill="none" stroke="#4e7a36" stroke-width="3.2" stroke-linecap="round"/><path d="M34.5 15C37 11 42 9.5 46 11C44 15 39 16.5 34.5 15Z" fill="#9cc96b" stroke="#4e7a36" stroke-width="1.6"/></g></svg>
+      <span>Melon<span>Build</span></span>
+    </header>
+    <main>
+      <div class="eyebrow"><span class="dot"></span> FROM COMPONENTS TO ENTIRE DESIGNS</div>
+      <h1>从 Figma 到<br><span>生产级代码。</span></h1>
+      <p class="description">无需逐页拆分，让 AI 用更少的 token 理解整份设计稿，高还原设计、合理封装组件。</p>
+      <form id="generate" action="https://www.melonbuild.com/zh/generate" method="get" target="_blank" novalidate>
+        <label for="url">Figma 设计稿链接</label>
+        <div class="field"><input id="url" name="url" type="url" inputmode="url" placeholder="https://www.figma.com/design/..." maxlength="2048" autocomplete="url" aria-describedby="hint error" required></div>
+        <input type="hidden" name="auto" value="1">
+        <input type="hidden" name="channel" value="figma_plugin">
+        <p class="hint" id="hint">复制 Figma 页面、分区或画板的选区链接，需包含 node-id。</p>
+        <p class="error" id="error" role="alert"></p>
+        <button type="submit" aria-describedby="flow-note"><span class="label">一键生成 <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <p class="flow-note" id="flow-note">将在浏览器中继续，代码实现由你的 AI 工具结合 MelonBuild Skill 完成。<a href="https://www.melonbuild.com/zh/docs?channel=figma_plugin" target="_blank" rel="noopener noreferrer">接入指南 ↗</a></p>
+      </form>
+    </main>
+  </div>
+  <script>
+    const form = document.getElementById('generate');
+    const input = document.getElementById('url');
+    const error = document.getElementById('error');
+    const button = form.querySelector('button');
+    function setupEnergyField() {
+      const canvas = document.getElementById('ambient');
+      const context = canvas.getContext('2d');
+      if (!context) return;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const pointer = { x: 0, y: 0, active: false };
+      let width = 0, height = 0, frame = null, previousTime = null;
+      let hovered = false, focused = false, charge = 0, elapsed = 0, spin = 0, flow = 0;
+      let buttonRect;
+      let currentX = .65, currentY = .28;
+      const mix = (from, to, amount) => from + (to - from) * amount;
+      function measureButton() { buttonRect = button.getBoundingClientRect(); }
+      function resize() {
+        const scale = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth; height = window.innerHeight;
+        canvas.width = width * scale; canvas.height = height * scale;
+        context.setTransform(scale, 0, 0, scale, 0, 0);
+        measureButton();
+      }
+      function drawRings(x, y) {
+        const pulse = .5 + .5 * Math.sin(elapsed * 1.2);
+        const halo = context.createRadialGradient(x, y, 0, x, y, 240);
+        halo.addColorStop(0, `rgba(242,224,155,${.12 + charge * .12 + pulse * .04})`);
+        halo.addColorStop(.4, 'rgba(133,182,99,.06)');
+        halo.addColorStop(1, 'rgba(133,182,99,0)');
+        context.fillStyle = halo; context.fillRect(0, 0, width, height);
+        context.save();
+        context.translate(x, y);
+        context.rotate((-.4 + Math.sin(elapsed * .3) * .12) * (1 - charge));
+        // Each background orbit contracts into the same attractor on hover.
+        for (let i = 0; i < 12; i++) {
+          const radius = 55 + i * 22;
+          const progress = (i / 12 + flow) % 1;
+          const tunnelRadius = 24 + Math.pow(1 - progress, 1.5) * Math.max(width * 1.25, 440);
+          const envelope = Math.sin(progress * Math.PI);
+          const gold = i % 3 === 0;
+          const alpha = mix(gold ? .2 : .12, (gold ? .62 : .23) * envelope, charge);
+          const offset = spin * (i % 2 ? 1 : -1) + i * .42;
+          context.beginPath();
+          context.ellipse(0, 0, mix(radius * 1.65, tunnelRadius, charge), mix(radius * .52, tunnelRadius * .28, charge), 0, offset, offset + Math.PI * (gold ? 1.45 : .8));
+          context.strokeStyle = gold ? `rgba(242,212,126,${alpha})` : `rgba(166,220,150,${alpha})`;
+          context.lineWidth = gold ? 1.4 : .7;
+          context.shadowColor = gold ? '#f2d47e' : '#a6dc96';
+          context.shadowBlur = gold ? 9 : 4;
+          context.stroke();
+        }
+        context.shadowBlur = 0;
+        context.rotate(elapsed * .12);
+        context.strokeStyle = `rgba(242,212,126,${.2 * (1 - charge)})`; context.lineWidth = .7;
+        for (let i = 0; i < 24; i++) {
+          const angle = i * Math.PI / 12;
+          context.beginPath(); context.moveTo(Math.cos(angle) * 125, Math.sin(angle) * 125);
+          context.lineTo(Math.cos(angle) * (i % 3 === 0 ? 139 : 132), Math.sin(angle) * (i % 3 === 0 ? 139 : 132)); context.stroke();
+        }
+        context.restore();
+      }
+      function drawInflow(x, y) {
+        if (charge < .005) return;
+        context.save();
+        context.globalCompositeOperation = 'screen';
+        context.lineCap = 'round';
+        for (let i = 0; i < 9; i++) {
+          const head = (flow * 1.8 + i / 9) % 1;
+          const tail = Math.max(0, head - .24);
+          const opacity = charge * Math.sin(head * Math.PI) * .72;
+          const points = [];
+          for (let j = 0; j <= 24; j++) {
+            const t = mix(tail, head, j / 24);
+            const radius = 18 + Math.pow(1 - t, 1.65) * Math.max(width, height) * 1.05;
+            const angle = i * Math.PI * 2 / 9 + t * 1.6 - spin * .18;
+            points.push({ x: x + Math.cos(angle) * radius, y: y + Math.sin(angle) * radius * .62 });
+          }
+          const start = points[0], end = points[points.length - 1];
+          const gradient = context.createLinearGradient(start.x, start.y, end.x, end.y);
+          gradient.addColorStop(0, 'rgba(242,212,126,0)');
+          gradient.addColorStop(.6, `rgba(242,212,126,${opacity * .35})`);
+          gradient.addColorStop(1, `rgba(255,237,185,${opacity})`);
+          context.beginPath(); context.moveTo(start.x, start.y);
+          points.slice(1).forEach(point => context.lineTo(point.x, point.y));
+          context.strokeStyle = gradient;
+          context.lineWidth = 1.1;
+          context.shadowColor = '#f2d47e'; context.shadowBlur = 8;
+          context.stroke();
+        }
+        context.restore();
+      }
+      function schedule() {
+        if (frame === null && !document.hidden && !reducedMotion.matches) frame = requestAnimationFrame(draw);
+      }
+      function draw(time) {
+        frame = null;
+        const delta = previousTime === null ? 0 : Math.min((time - previousTime) / 1000, .05);
+        previousTime = time;
+        elapsed += delta;
+        const target = hovered || focused ? 1 : 0;
+        charge = mix(charge, target, 1 - Math.exp(-delta * (target ? 4.2 : 3.4)));
+        if (Math.abs(charge - target) < .001) charge = target;
+        spin += delta * (.22 + charge * .9);
+        flow += delta * (.035 + charge * .23);
+        const follow = 1 - Math.exp(-delta * 3);
+        currentX = mix(currentX, pointer.active ? pointer.x / width : .65, follow);
+        currentY = mix(currentY, pointer.active ? pointer.y / height : .28, follow);
+        const x = mix(currentX * width, buttonRect.left + buttonRect.width / 2, charge);
+        const y = mix(currentY * height, buttonRect.top + buttonRect.height / 2, charge);
+        document.body.style.setProperty('--pointer-opacity', pointer.active ? String((1 - charge) * .8) : '0');
+        context.clearRect(0, 0, width, height);
+        drawRings(x, y);
+        drawInflow(x, y);
+        schedule();
+      }
+      function updateMotion() {
+        if (frame !== null) cancelAnimationFrame(frame);
+        frame = null; previousTime = null;
+        if (reducedMotion.matches) {
+          charge = 0;
+          context.clearRect(0, 0, width, height);
+        }
+        schedule();
+      }
+      button.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'touch') return;
+        measureButton(); hovered = true;
+      });
+      button.addEventListener('pointerleave', () => { hovered = false; });
+      button.addEventListener('focus', () => { measureButton(); focused = button.matches(':focus-visible'); });
+      button.addEventListener('blur', () => { focused = false; });
+      document.addEventListener('pointermove', event => {
+        if (event.pointerType === 'touch') return;
+        pointer.x = event.clientX; pointer.y = event.clientY; pointer.active = true;
+        document.body.style.setProperty('--pointer-x', event.clientX + 'px');
+        document.body.style.setProperty('--pointer-y', event.clientY + 'px');
+      });
+      document.addEventListener('pointerleave', () => { pointer.active = false; hovered = false; });
+      window.addEventListener('blur', () => { hovered = false; });
+      window.addEventListener('resize', resize);
+      window.addEventListener('scroll', measureButton, { passive: true });
+      document.addEventListener('visibilitychange', updateMotion);
+      reducedMotion.addEventListener('change', updateMotion);
+      if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resize).observe(form);
+      resize(); schedule();
+    }
+    setupEnergyField();
+    function validate(value) {
+      if (!value) return '请先粘贴 Figma 设计链接。';
+      try {
+        const url = new URL(value);
+        if (url.protocol !== 'https:' || !['figma.com', 'www.figma.com'].includes(url.hostname) || url.username || url.password || url.port || !/^\/(design|file|proto)\/[a-zA-Z0-9]{5,128}(\/[^/]*)?\/?$/.test(url.pathname)) return '请输入有效的 Figma 设计链接。';
+        const nodes = url.searchParams.getAll('node-id');
+        if (!nodes.length) return '链接中没有选区，请复制指向选区的链接。';
+        if (nodes.length !== 1 || !/^\d{1,20}[:-]\d{1,20}$/.test(nodes[0]) || nodes[0].replace('-', ':') === '0:0') return '请选择一个画板或图层，再复制其链接。';
+        return '';
+      } catch (_) { return '请输入有效的 Figma 设计链接。'; }
+    }
+    input.addEventListener('input', () => { error.textContent = ''; input.removeAttribute('aria-invalid'); });
+    form.addEventListener('submit', event => {
+      input.value = input.value.trim();
+      const message = validate(input.value);
+      if (message) { event.preventDefault(); error.textContent = message; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+    });
+  </script>
+</body>
+</html>

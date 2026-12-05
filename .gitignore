@@ -1,0 +1,13 @@
+# Node
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+*.log.*
+node_modules
+
+out/
+dist/
+code.js
+*.tsbuildinfo

@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+  <radialGradient id="ambient-gold"><stop stop-color="#ddc576" stop-opacity=".14"/><stop offset="1" stop-color="#ddc576" stop-opacity="0"/></radialGradient>
+  <radialGradient id="ambient-leaf"><stop stop-color="#8dbb72" stop-opacity=".15"/><stop offset="1" stop-color="#8dbb72" stop-opacity="0"/></radialGradient>
+  <linearGradient id="headline" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#fff3ca"/><stop offset="1" stop-color="#e7c775"/></linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#1a261d"/><stop offset="1" stop-color="#0d1610"/></linearGradient>
+  <linearGradient id="connector" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#afc991" stop-opacity=".15"/><stop offset=".6" stop-color="#efd38b" stop-opacity=".8"/><stop offset="1" stop-color="#efd38b" stop-opacity=".2"/></linearGradient>
+</defs>
+<rect width="1920" height="1080" fill="#080e0b"/>
+<ellipse cx="1470" cy="430" rx="770" ry="670" fill="url(#ambient-leaf)"/>
+<ellipse cx="1300" cy="910" rx="750" ry="500" fill="url(#ambient-gold)"/>
+<g transform="translate(1450 598) rotate(-23)" fill="none" stroke="#e5ce89">
+  <ellipse rx="550" ry="342" stroke-opacity=".09"/>
+  <ellipse rx="610" ry="387" stroke-opacity=".06"/>
+  <ellipse rx="670" ry="432" stroke-opacity=".04"/>
+</g>
+<g font-family="Avenir Next, Helvetica Neue, sans-serif">
+  <svg x="100" y="66" width="76" height="76" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="skin" cx="38%" cy="34%" r="78%">
+      <stop offset="0" stop-color="#fffdf0"/>
+      <stop offset=".5" stop-color="#fbf0c6"/>
+      <stop offset="1" stop-color="#ecd58a"/>
+    </radialGradient>
+  </defs>
+  <g transform="rotate(-8 32 38)">
+    <path d="M32 20.5C35 18.5 41 18 47 20.5C54 23.5 57.5 30 57.5 37.5C57.5 48 46.5 55.5 32 55.5C17.5 55.5 6.5 48 6.5 37.5C6.5 30 10 23.5 17 20.5C23 18 29 18.5 32 20.5Z" fill="url(#skin)"/>
+    <g fill="none" stroke="#eedb9c" stroke-width="1" stroke-linecap="round" opacity=".8">
+      <path d="M32 22C24 30 23 45 30 54"/>
+      <path d="M32 22C40 30 41 45 34 54"/>
+    </g>
+    <path d="M32 20.5C35 18.5 41 18 47 20.5C54 23.5 57.5 30 57.5 37.5C57.5 48 46.5 55.5 32 55.5C17.5 55.5 6.5 48 6.5 37.5C6.5 30 10 23.5 17 20.5C23 18 29 18.5 32 20.5Z" fill="none" stroke="#6f6a2e" stroke-width="2.6" stroke-linejoin="round"/>
+    <ellipse cx="19" cy="31" rx="5" ry="3" fill="#fff" opacity=".75" transform="rotate(-30 19 31)"/>
+    <path d="M32 21C32 18 32.5 16 34 14.5" fill="none" stroke="#4e7a36" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M33.5 15C30 12 26 13 25.5 16C25 18.5 28 19 28.5 17" fill="none" stroke="#4e7a36" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M34.5 15C37 11 42 9.5 46 11C44 15 39 16.5 34.5 15Z" fill="#9cc96b" stroke="#4e7a36" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M36.5 14.3C39 13 41.5 12.2 44 11.8" fill="none" stroke="#4e7a36" stroke-width=".9" stroke-linecap="round"/>
+  </g>
+</svg>
+  <text x="189" y="120" font-size="38" font-weight="650" letter-spacing="-1" fill="#eef3ea">Melon<tspan fill="#efd38b">Build</tspan></text>
+  <text x="112" y="252" fill="#b6ce9c" font-size="20" font-weight="600" letter-spacing="4">FIGMA TO PRODUCTION CODE</text>
+  <text x="105" y="404" font-size="114" font-weight="700" letter-spacing="-5" fill="#f0f4eb">Figma designs.</text>
+  <text x="105" y="532" font-size="108" font-weight="700" letter-spacing="-5" fill="url(#headline)">Production code.</text>
+  <text x="112" y="630" fill="#b9c6b6" font-size="31" letter-spacing="-.5">Full-design context. Fewer tokens.</text>
+  <text x="112" y="679" fill="#b9c6b6" font-size="31" letter-spacing="-.5">High fidelity. Reusable components.</text>
+  <path d="M112 761h760" stroke="#bbcbb0" stroke-opacity=".15"/>
+  <text x="112" y="823" fill="#97a793" font-size="20" letter-spacing="2">MELONBUILD SKILL</text>
+  <text x="112" y="873" fill="#e1e8d9" font-size="30" font-weight="500">Your AI. Your workflow.</text>
+  <g transform="translate(1088 222)">
+    <rect x="0" y="15" width="720" height="538" rx="20" fill="#020604" fill-opacity=".4"/>
+    <rect width="720" height="538" rx="20" fill="url(#panel)" stroke="#e0d7a1" stroke-opacity=".26"/>
+    <path d="M0 57h720" stroke="#bbccaf" stroke-opacity=".13"/>
+    <text x="28" y="36" fill="#e3d49a" font-size="17" font-weight="600" letter-spacing="2">DESIGN CONTEXT</text>
+    <text x="692" y="35" text-anchor="end" fill="#90a08b" font-size="15">MULTIPLE SCREENS / ONE CONTEXT</text>
+    <g transform="translate(28 80)">
+    <rect width="208" height="190" rx="10" fill="#151f18" stroke="#a7c69a" stroke-opacity=".2"/>
+    <rect x="12" y="13" width="18" height="7" rx="3" fill="#efd68a"/>
+    <path d="M155 16h12m8 0h12" stroke="#8b9d8d" stroke-width="3" stroke-linecap="round"/>
+    <rect x="12" y="32" width="184" height="76" rx="5" fill="#e9d59e" fill-opacity=".85"/>
+    <path d="M24 48h65m-65 10h43" stroke="#24332b" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="163" cy="72" r="20" fill="#314633" fill-opacity=".5"/>
+    <path d="M155 78c-12-21 0-29 16-34-1 18-7 31-16 34" fill="#5d7c50"/>
+    <rect x="24" y="88" width="44" height="9" rx="4" fill="#1e3024"/>
+    <g transform="translate(12 122)">
+      <rect width="55" height="40" rx="5" fill="#263d2e"/>
+      <rect x="64" width="55" height="40" rx="5" fill="#4c4b34"/>
+      <rect x="128" width="55" height="40" rx="5" fill="#364330"/>
+      <path d="M2 50h38m26 0h38m26 0h38" stroke="#8a9a88" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+<g transform="translate(256 80)">
+    <rect width="208" height="190" rx="10" fill="#151f18" stroke="#a7c69a" stroke-opacity=".2"/>
+    <rect x="12" y="13" width="18" height="7" rx="3" fill="#efd68a"/>
+    <path d="M155 16h12m8 0h12" stroke="#8b9d8d" stroke-width="3" stroke-linecap="round"/>
+    <rect x="12" y="32" width="184" height="58" rx="5" fill="#b3cda3" fill-opacity=".85"/>
+    <path d="M24 48h65m-65 10h43" stroke="#24332b" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="163" cy="62" r="20" fill="#314633" fill-opacity=".5"/>
+    <path d="M155 78c-12-21 0-29 16-34-1 18-7 31-16 34" fill="#5d7c50"/>
+    <rect x="24" y="72" width="44" height="9" rx="4" fill="#1e3024"/>
+    <g transform="translate(12 104)">
+      <rect width="55" height="40" rx="5" fill="#263d2e"/>
+      <rect x="64" width="55" height="40" rx="5" fill="#4c4b34"/>
+      <rect x="128" width="55" height="40" rx="5" fill="#364330"/>
+      <path d="M2 50h38m26 0h38m26 0h38" stroke="#8a9a88" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+<g transform="translate(484 80)">
+    <rect width="208" height="190" rx="10" fill="#151f18" stroke="#a7c69a" stroke-opacity=".2"/>
+    <rect x="12" y="13" width="18" height="7" rx="3" fill="#efd68a"/>
+    <path d="M155 16h12m8 0h12" stroke="#8b9d8d" stroke-width="3" stroke-linecap="round"/>
+    <rect x="12" y="32" width="184" height="76" rx="5" fill="#d5bea0" fill-opacity=".85"/>
+    <path d="M24 48h65m-65 10h43" stroke="#24332b" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="163" cy="72" r="20" fill="#314633" fill-opacity=".5"/>
+    <path d="M155 78c-12-21 0-29 16-34-1 18-7 31-16 34" fill="#5d7c50"/>
+    <rect x="24" y="88" width="44" height="9" rx="4" fill="#1e3024"/>
+    <g transform="translate(12 122)">
+      <rect width="55" height="40" rx="5" fill="#263d2e"/>
+      <rect x="64" width="55" height="40" rx="5" fill="#4c4b34"/>
+      <rect x="128" width="55" height="40" rx="5" fill="#364330"/>
+      <path d="M2 50h38m26 0h38m26 0h38" stroke="#8a9a88" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+<g transform="translate(28 290)">
+    <rect width="208" height="190" rx="10" fill="#151f18" stroke="#a7c69a" stroke-opacity=".2"/>
+    <rect x="12" y="13" width="18" height="7" rx="3" fill="#efd68a"/>
+    <path d="M155 16h12m8 0h12" stroke="#8b9d8d" stroke-width="3" stroke-linecap="round"/>
+    <rect x="12" y="32" width="184" height="58" rx="5" fill="#e9d59e" fill-opacity=".85"/>
+    <path d="M24 48h65m-65 10h43" stroke="#24332b" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="163" cy="62" r="20" fill="#314633" fill-opacity=".5"/>
+    <path d="M155 78c-12-21 0-29 16-34-1 18-7 31-16 34" fill="#5d7c50"/>
+    <rect x="24" y="72" width="44" height="9" rx="4" fill="#1e3024"/>
+    <g transform="translate(12 104)">
+      <rect width="55" height="40" rx="5" fill="#263d2e"/>
+      <rect x="64" width="55" height="40" rx="5" fill="#4c4b34"/>
+      <rect x="128" width="55" height="40" rx="5" fill="#364330"/>
+      <path d="M2 50h38m26 0h38m26 0h38" stroke="#8a9a88" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+<g transform="translate(256 290)">
+    <rect width="208" height="190" rx="10" fill="#151f18" stroke="#a7c69a" stroke-opacity=".2"/>
+    <rect x="12" y="13" width="18" height="7" rx="3" fill="#efd68a"/>
+    <path d="M155 16h12m8 0h12" stroke="#8b9d8d" stroke-width="3" stroke-linecap="round"/>
+    <rect x="12" y="32" width="184" height="76" rx="5" fill="#b3cda3" fill-opacity=".85"/>
+    <path d="M24 48h65m-65 10h43" stroke="#24332b" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="163" cy="72" r="20" fill="#314633" fill-opacity=".5"/>
+    <path d="M155 78c-12-21 0-29 16-34-1 18-7 31-16 34" fill="#5d7c50"/>
+    <rect x="24" y="88" width="44" height="9" rx="4" fill="#1e3024"/>
+    <g transform="translate(12 122)">
+      <rect width="55" height="40" rx="5" fill="#263d2e"/>
+      <rect x="64" width="55" height="40" rx="5" fill="#4c4b34"/>
+      <rect x="128" width="55" height="40" rx="5" fill="#364330"/>
+      <path d="M2 50h38m26 0h38m26 0h38" stroke="#8a9a88" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+<g transform="translate(484 290)">
+    <rect width="208" height="190" rx="10" fill="#151f18" stroke="#a7c69a" stroke-opacity=".2"/>
+    <rect x="12" y="13" width="18" height="7" rx="3" fill="#efd68a"/>
+    <path d="M155 16h12m8 0h12" stroke="#8b9d8d" stroke-width="3" stroke-linecap="round"/>
+    <rect x="12" y="32" width="184" height="58" rx="5" fill="#d5bea0" fill-opacity=".85"/>
+    <path d="M24 48h65m-65 10h43" stroke="#24332b" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="163" cy="62" r="20" fill="#314633" fill-opacity=".5"/>
+    <path d="M155 78c-12-21 0-29 16-34-1 18-7 31-16 34" fill="#5d7c50"/>
+    <rect x="24" y="72" width="44" height="9" rx="4" fill="#1e3024"/>
+    <g transform="translate(12 104)">
+      <rect width="55" height="40" rx="5" fill="#263d2e"/>
+      <rect x="64" width="55" height="40" rx="5" fill="#4c4b34"/>
+      <rect x="128" width="55" height="40" rx="5" fill="#364330"/>
+      <path d="M2 50h38m26 0h38m26 0h38" stroke="#8a9a88" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+  </g>
+  <g fill="none" stroke="url(#connector)" stroke-width="1.5">
+    <path d="M1220 760v24c0 20 70 4 130 35"/>
+    <path d="M1448 760v59"/>
+    <path d="M1676 760v24c0 20-70 4-130 35"/>
+  </g>
+  <g transform="translate(1170 820)">
+    <rect width="556" height="114" rx="16" fill="#111d14" stroke="#d6c27d" stroke-opacity=".5"/>
+    <rect x="24" y="28" width="51" height="51" rx="12" fill="#e8cf86" fill-opacity=".1" stroke="#e8cf86" stroke-opacity=".3"/>
+    <path d="m40 41 10-5 10 5v20l-10 5-10-5zM40 41l10 5 10-5m-10 5v20" stroke="#e8cf86" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+    <text x="98" y="49" font-size="23" fill="#f1e7c3" font-weight="600">Shared components</text>
+    <text x="98" y="81" font-size="18" fill="#9cac96">Headers / Cards / Forms / States</text>
+  </g>
+  <text x="112" y="1008" font-size="17" letter-spacing="2" fill="#758771">FROM COMPONENTS TO ENTIRE DESIGNS</text>
+  <text x="1808" y="1008" text-anchor="end" font-size="22" fill="#b8c99f">melonbuild.com</text>
+</g>
+</svg>
