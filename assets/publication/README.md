@@ -13,9 +13,6 @@ workflow, not a screenshot of a generated application or a fidelity benchmark.
 
 The plugin code and runtime dependencies do not depend on these images.
 
-The cover describes support from components to entire designs, rather than
-positioning the product as only suitable for large designs.
-
 Only the five manually captured numbered images are retained for the carousel.
 These publication materials are included in the repository, but the plugin
 does not load them at runtime.

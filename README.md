@@ -2,9 +2,16 @@
 
 从单个组件、一张画板到整份 Figma 设计稿，生成高还原、组件化的生产级代码。
 
-处理包含多个页面和交互状态的设计时，整稿理解和精简上下文是额外优势：移除隐藏图层、冗余样式和重复子树，重复结构使用模板表达，同时保留用于还原的结构、样式和原稿素材引用，减少无效信息对 AI 上下文的占用。不以未经实测的固定 token 节省比例或“零损失还原”作为承诺。
+无需逐页拆分，让 AI 用更少的 token 理解整份设计稿，高还原设计、合理封装组件。
+
+MelonBuild 精简冗余数据并保留还原所需的结构、样式与原稿素材，帮助 AI 理解相关页面和交互状态，识别并复用共用组件。
 
 插件接收指向 Figma 选区的链接，在浏览器中打开 MelonBuild。代码由用户自己的 AI 编程工具结合 MelonBuild Skill 实现；需要处理整稿时，也可统筹相关页面、交互状态与跨页组件复用。插件本身不在 Figma 内生成业务代码，不会读取或修改当前设计，也不会自动读取剪贴板。
+
+## 效果案例
+
+- [拾物商城：完整设计稿与实现效果对比](https://www.melonbuild.com/#shiwu-case-title)
+- [靠近 · 约会应用：完整设计稿与实现效果对比](https://www.melonbuild.com/#dating-r7-case-title)
 
 ## 用户流程
 
@@ -12,8 +19,6 @@
 2. 粘贴到插件，点击「一键生成」。
 3. 在浏览器中继续 MelonBuild 的登录、授权和设计处理流程。
 4. 按接入指南安装 Skill，在 AI 编程工具中提交设计链接及需求，完成代码实现与验证。
-
-页面不宣传价格或额度，不把静态预览和 HTML 下载作为核心卖点。透明按钮复用全屏背景漩涡，悬浮时向按钮汇聚，不叠加独立按钮特效。
 
 ## 本地运行
 
@@ -28,4 +33,8 @@ npm test
 
 `npm test` 使用 Node.js 内置测试，无需安装额外测试依赖。
 
-官网代码已加入 `auto=1` 自动启动及 `channel=figma_plugin` 渠道处理，实际部署和真实授权链路仍需上线前验证。对接契约及验收清单见 `docs/site-integration.md`；中英文发布说明草案见 `docs/plugin-listing.md`。
+对接契约及验收清单见 [官网对接文档](docs/site-integration.md)，中英文社区介绍见 [插件发布说明](docs/plugin-listing.md)。
+
+使用指南：https://www.melonbuild.com/zh/docs
+
+隐私政策：https://www.melonbuild.com/zh/privacy

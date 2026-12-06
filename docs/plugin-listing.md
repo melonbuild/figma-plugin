@@ -12,7 +12,16 @@ MelonBuild - Figma to Code
 
 从单个组件、一张画板到整份 Figma 设计稿，MelonBuild 帮助你的 AI 编程工具生成高还原、合理封装组件的生产级代码。
 
-处理多页面、多状态的设计时，还能结合完整设计上下文统筹相关页面，识别跨页面的共用结构并封装复用。整稿理解是额外能力，不是使用门槛。
+### 真实案例
+
+查看完整 Figma 原稿与实现效果对比，并从案例区打开可交互应用。
+
+- **拾物商城 — 原稿与实现对比**：查看整份商城设计稿及应用实现效果。
+  https://www.melonbuild.com/#shiwu-case-title
+- **靠近 · 约会应用 — 原稿与实现对比**：查看不规范、多页面 Figma 设计稿的实现效果。
+  https://www.melonbuild.com/#dating-r7-case-title
+
+处理多页面、多状态的设计时，还能结合完整设计上下文统筹相关页面，识别跨页面的共用结构并封装复用。
 
 MelonBuild 将设计结构、样式与原稿素材交给你的 AI 工具，支持按需选择框架、组件方案与代码规范。
 
@@ -49,33 +58,36 @@ High-fidelity, component-based code, from single frames to entire designs.
 
 ## English Description
 
-Turn Figma designs into high-fidelity, component-based, production-quality code, from a single component or frame to an entire design.
+From a single component to an entire Figma design, MelonBuild helps your AI coding agent build high-fidelity, production-quality code with reusable components.
 
-For designs spanning multiple screens and interaction states, MelonBuild also provides full-design context to coordinate related screens and reuse shared components. Whole-design support is an additional capability, not a requirement to get started.
+### See It in Action
 
-MelonBuild supplies design structure, styles, and original assets so your agent can use your chosen framework, components, and code conventions.
+Compare full Figma canvases with apps built using MelonBuild and an AI coding agent. Open the interactive previews from each case study.
 
-Before your agent reads the design, hidden layers, redundant styles, and duplicated subtrees are removed, and repeated structures are represented as templates. Layout, styling, and asset information needed for reconstruction remain available, reducing irrelevant context and token consumption.
+**Shiwu Store — Design & Result**
+See the full shopping-app design alongside its implementation.
+https://www.melonbuild.com/#shiwu-case-title
 
-- Preserve design details, including layout, typography, images, icons, crops, masks, gradients, and mixed text styles.
-- Identify repeated structures and help your agent encapsulate and reuse components.
-- Start with a component or frame, or use full-design context when you need to coordinate multiple screens and states.
-- Reduce token consumption by removing irrelevant data and representing repeated structures as reusable templates.
-- Use your chosen framework, styling approach, and component library.
-- Start without first restructuring the design into Auto Layout or Figma components.
-- Provided as a Skill for your AI workflow, without tying you to a specific platform or model.
+**Kaojin Dating App — Design & Result**
+See the implementation of a nonstandard, multi-screen Figma design.
+https://www.melonbuild.com/#dating-r7-case-title
 
-### Getting Started
+### More Design Context. Fewer Tokens.
 
-1. Copy a Figma page, section, or frame link containing `node-id`. For a full design, use a canvas page or section containing the related screens and states.
+MelonBuild removes redundant design data while preserving the details needed for high-fidelity implementation. Your agent can understand related screens and interaction states, identify shared structures, and encapsulate reusable components—without manually splitting the design into individual screens.
+
+Use the MelonBuild Skill in your AI workflow, without being tied to a specific platform or model.
+
+### How to Use
+
+1. Copy a Figma page, section, or frame selection link containing `node-id`.
 2. Paste the link into the plugin and click the generate button to continue in your browser.
-3. Install the MelonBuild Skill using the guide.
-4. Share the design link and implementation requirements with your AI coding agent, then review and test the result.
+3. Follow the setup guide to install the MelonBuild Skill, then share the design link and your requirements with your AI coding agent.
 
-This plugin is an entry point to the workflow; it does not generate application code inside Figma. Your chosen AI coding agent implements the code using the MelonBuild Skill.
-
-The plugin does not modify your current design or read the clipboard automatically. Submitting sends the Figma link you entered to the MelonBuild website. MelonBuild's design conversion does not call an AI model; subsequent AI coding follows the data-handling terms of your chosen agent and provider.
+The plugin is an entry point to the workflow. Code implementation is handled by your AI coding agent using the MelonBuild Skill. The plugin does not modify your Figma designs.
 
 Guide: https://www.melonbuild.com/docs
 
 Privacy: https://www.melonbuild.com/privacy
+
+Support: q1977474741@gmail.com

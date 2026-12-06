@@ -123,6 +123,15 @@ test('plugin identity and publication copy cover frames as well as entire design
   assert.doesNotMatch(listing + thumbnail, /BUILT FOR LARGE DESIGNS|built for large Figma designs|for Large Designs|擅长处理包含多个页面和交互状态的大型/);
 });
 
+test('public documentation uses the approved two-example description', () => {
+  const readme = fs.readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+  const listing = fs.readFileSync(new URL('../docs/plugin-listing.md', import.meta.url), 'utf8');
+  const english = listing.split('## English Description')[1];
+  const links = [...english.matchAll(/https:\/\/www\.melonbuild\.com\/#([^\s]+)/g)].map(match => match[1]);
+  assert.deepEqual(links, ['shiwu-case-title', 'dating-r7-case-title']);
+  assert.doesNotMatch(readme + listing, /页面不宣传价格或额度|不把静态预览和 HTML 下载作为核心卖点|不叠加独立按钮特效|不以未经实测/);
+});
+
 test('generation destination, auto-start, channel and guide remain explicit', () => {
   const action = html.match(/<form[^>]*action="([^"]+)"/)[1];
   const url = new URL(action);
