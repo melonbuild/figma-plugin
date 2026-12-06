@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,18 +10,20 @@
     body{background:radial-gradient(ellipse 420px 310px at 78% 20%,rgba(166,220,110,.13),transparent 72%),radial-gradient(ellipse 320px 300px at 10% 90%,rgba(242,212,126,.10),transparent 75%),#080d0a}
     body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(220px circle at var(--pointer-x,50%) var(--pointer-y,35%),rgba(166,220,110,.12),rgba(242,212,126,.035) 38%,transparent 72%);opacity:var(--pointer-opacity,0);transition:opacity .45s ease;z-index:0}
     #ambient{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-    .page{position:relative;min-height:500px;padding:27px 30px 24px;display:flex;flex-direction:column}
+    .page{position:relative;min-height:560px;padding:27px 30px 24px;display:flex;flex-direction:column}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
     .brand{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;letter-spacing:-.35px}.brand svg{width:30px;height:30px}
     .brand span:last-child{color:var(--gold)}
+    .language-button{flex-shrink:0;padding:7px 10px;border:1px solid rgba(226,240,220,.14);border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:12px;line-height:1.2;white-space:nowrap;cursor:pointer;transition:color .2s ease,border-color .2s ease}.language-button:hover{color:var(--ink);border-color:rgba(226,240,220,.22)}.language-button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
     main{padding-top:28px;flex:1}.eyebrow{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.16em;font-weight:700;color:var(--leaf)}.dot{width:6px;height:6px;border-radius:50%;background:var(--leaf);box-shadow:0 0 12px rgba(166,220,110,.6)}
-    h1{font-size:27px;line-height:1.3;letter-spacing:-1px;margin:14px 0 9px;font-weight:700}h1 span{color:var(--gold)}
+    h1{font-size:27px;line-height:1.3;letter-spacing:-1px;margin:14px 0 9px;font-weight:700}h1 #title-end{color:var(--gold)}
     .description{margin:0;color:var(--muted);font-size:12.5px;line-height:1.75}
     form{margin-top:24px}label{display:block;font-size:12px;font-weight:600;margin-bottom:10px;color:#dbe5d8}.field{position:relative}
     input{width:100%;height:48px;padding:0 13px;border:1px solid rgba(226,240,220,.18);border-radius:9px;background:#101812;color:var(--ink);font:inherit;font-size:12px;outline:none;transition:border-color .2s,box-shadow .2s}input::placeholder{color:#718076}input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,212,126,.09)}input[aria-invalid=true]{border-color:#f2a57c}
     .hint,.error{font-size:11px;line-height:1.6;margin:9px 0 0}.hint{color:#849388}.error{color:#f2a57c}.error:empty{display:none}
-    button{position:relative;margin-top:18px;width:100%;height:52px;padding:0;border:1px solid rgba(242,212,126,.48);border-radius:13px;background:transparent;color:#f7e5b2;font:inherit;font-size:13px;font-weight:650;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .5s ease,color .5s ease}
-    button:is(:hover,:focus-visible){border-color:#f5df9a;color:#fff4d2}
-    button:active .label{transform:scale(.97)}button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+    #generate button{position:relative;margin-top:18px;width:100%;height:52px;padding:0;border:1px solid rgba(242,212,126,.48);border-radius:13px;background:transparent;color:#f7e5b2;font:inherit;font-size:13px;font-weight:650;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .5s ease,color .5s ease}
+    #generate button:is(:hover,:focus-visible){border-color:#f5df9a;color:#fff4d2}
+    #generate button:active .label{transform:scale(.97)}#generate button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
     .label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;line-height:1;text-shadow:0 1px 8px #080d0a;transition:transform .2s ease}
     .arrow{display:inline-block;width:18px;height:18px;transition:transform .5s ease}button:is(:hover,:focus-visible) .arrow{transform:translateX(3px)}
     .flow-note{margin:12px 0 0;color:var(--muted);font-size:11px;line-height:1.8}.flow-note a{margin-left:5px;color:var(--gold);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.flow-note a:hover{color:#fff4d2}.flow-note a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
@@ -32,23 +34,26 @@
 <body>
   <canvas id="ambient" aria-hidden="true"></canvas>
   <div class="page">
-    <header class="brand">
+    <header class="topbar">
+      <div class="brand">
       <svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="skin" cx="38%" cy="34%" r="78%"><stop stop-color="#fffdf0"/><stop offset=".5" stop-color="#fbf0c6"/><stop offset="1" stop-color="#ecd58a"/></radialGradient></defs><g transform="rotate(-8 32 38)"><path d="M32 20.5C35 18.5 41 18 47 20.5C54 23.5 57.5 30 57.5 37.5C57.5 48 46.5 55.5 32 55.5C17.5 55.5 6.5 48 6.5 37.5C6.5 30 10 23.5 17 20.5C23 18 29 18.5 32 20.5Z" fill="url(#skin)" stroke="#6f6a2e" stroke-width="2.6"/><path d="M32 22C24 30 23 45 30 54M32 22C40 30 41 45 34 54" fill="none" stroke="#eedb9c"/><path d="M32 21C32 18 32.5 16 34 14.5" fill="none" stroke="#4e7a36" stroke-width="3.2" stroke-linecap="round"/><path d="M34.5 15C37 11 42 9.5 46 11C44 15 39 16.5 34.5 15Z" fill="#9cc96b" stroke="#4e7a36" stroke-width="1.6"/></g></svg>
       <span>Melon<span>Build</span></span>
+      </div>
+      <button id="language" class="language-button" type="button" lang="zh-CN" aria-label="Switch to Chinese">中文</button>
     </header>
     <main>
       <div class="eyebrow"><span class="dot"></span> FROM COMPONENTS TO ENTIRE DESIGNS</div>
-      <h1>从 Figma 到<br><span>生产级代码。</span></h1>
-      <p class="description">无需逐页拆分，让 AI 用更少的 token 理解整份设计稿，高还原设计、合理封装组件。</p>
-      <form id="generate" action="https://www.melonbuild.com/zh/generate" method="get" target="_blank" novalidate>
-        <label for="url">Figma 设计稿链接</label>
+      <h1><span id="title-start">From Figma to</span><br><span id="title-end">production code.</span></h1>
+      <p class="description" id="description">Give AI the full design context with fewer tokens. High fidelity, reusable components, no manual splitting.</p>
+      <form id="generate" action="https://www.melonbuild.com/generate" method="get" target="_blank" novalidate>
+        <label for="url" id="url-label">Figma design link</label>
         <div class="field"><input id="url" name="url" type="url" inputmode="url" placeholder="https://www.figma.com/design/..." maxlength="2048" autocomplete="url" aria-describedby="hint error" required></div>
         <input type="hidden" name="auto" value="1">
         <input type="hidden" name="channel" value="figma_plugin">
-        <p class="hint" id="hint">复制 Figma 页面、分区或画板的选区链接，需包含 node-id。</p>
+        <p class="hint" id="hint">Copy a page, section, or frame selection link with node-id.</p>
         <p class="error" id="error" role="alert"></p>
-        <button type="submit" aria-describedby="flow-note"><span class="label">一键生成 <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-        <p class="flow-note" id="flow-note">将在浏览器中继续，代码实现由你的 AI 工具结合 MelonBuild Skill 完成。<a href="https://www.melonbuild.com/zh/docs?channel=figma_plugin" target="_blank" rel="noopener noreferrer">接入指南 ↗</a></p>
+        <button type="submit" aria-describedby="flow-note"><span class="label"><span id="generate-label">Generate</span> <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <p class="flow-note" id="flow-note"><span id="flow-text">Continue in your browser. Your AI tool implements the code with the MelonBuild Skill.</span><a id="guide" href="https://www.melonbuild.com/docs?channel=figma_plugin" target="_blank" rel="noopener noreferrer">Setup guide ↗</a></p>
       </form>
     </main>
   </div>
@@ -57,6 +62,78 @@
     const input = document.getElementById('url');
     const error = document.getElementById('error');
     const button = form.querySelector('button');
+    const languageButton = document.getElementById('language');
+    const guide = document.getElementById('guide');
+    const translations = {
+      en: {
+        'title-start': 'From Figma to',
+        'title-end': 'production code.',
+        description: 'Give AI the full design context with fewer tokens. High fidelity, reusable components, no manual splitting.',
+        'url-label': 'Figma design link',
+        hint: 'Copy a page, section, or frame selection link with node-id.',
+        'generate-label': 'Generate',
+        'flow-text': 'Continue in your browser. Your AI tool implements the code with the MelonBuild Skill.',
+        guide: 'Setup guide ↗',
+        language: 'Switch to Chinese',
+        switchText: '中文',
+        errors: {
+          EMPTY_URL: 'Paste a Figma design link first.',
+          INVALID_URL: 'Enter a valid HTTPS Figma design link.',
+          NODE_REQUIRED: 'This link has no selection. Copy a link to a page, section, or frame.',
+          SINGLE_NODE_REQUIRED: 'Copy a link to one page, section, or frame.',
+        },
+      },
+      zh: {
+        'title-start': '从 Figma 到',
+        'title-end': '生产级代码。',
+        description: '无需逐页拆分，让 AI 用更少的 token 理解整份设计稿，高还原设计、合理封装组件。',
+        'url-label': 'Figma 设计稿链接',
+        hint: '复制 Figma 页面、分区或画板的选区链接，需包含 node-id。',
+        'generate-label': '一键生成',
+        'flow-text': '将在浏览器中继续，代码实现由你的 AI 工具结合 MelonBuild Skill 完成。',
+        guide: '接入指南 ↗',
+        language: '切换为英文',
+        switchText: 'English',
+        errors: {
+          EMPTY_URL: '请先粘贴 Figma 设计链接。',
+          INVALID_URL: '请输入有效的 HTTPS Figma 设计链接。',
+          NODE_REQUIRED: '链接中没有选区，请复制页面、分区或画板的选区链接。',
+          SINGLE_NODE_REQUIRED: '请复制单个页面、分区或画板的选区链接。',
+        },
+      },
+    };
+    let locale = 'en', errorCode = '', manuallySelected = false, preferenceReceived = false;
+    function applyLocale(next) {
+      if (next !== 'en' && next !== 'zh') return;
+      locale = next;
+      const text = translations[locale];
+      for (const id of ['title-start', 'title-end', 'description', 'url-label', 'hint', 'generate-label', 'flow-text', 'guide']) {
+        document.getElementById(id).textContent = text[id];
+      }
+      document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en';
+      languageButton.textContent = text.switchText;
+      languageButton.setAttribute('aria-label', text.language);
+      languageButton.setAttribute('lang', locale === 'zh' ? 'en' : 'zh-CN');
+      const prefix = locale === 'zh' ? '/zh' : '';
+      form.action = 'https://www.melonbuild.com' + prefix + '/generate';
+      guide.href = 'https://www.melonbuild.com' + prefix + '/docs?channel=figma_plugin';
+      error.textContent = errorCode ? text.errors[errorCode] : '';
+    }
+    languageButton.addEventListener('click', () => {
+      manuallySelected = true;
+      applyLocale(locale === 'en' ? 'zh' : 'en');
+      parent.postMessage({ pluginMessage: { type: 'save-language', locale } }, '*');
+    });
+    window.addEventListener('message', event => {
+      if (event.source !== parent) return;
+      const message = event.data && event.data.pluginMessage;
+      if (!message || message.type !== 'language-preference' || preferenceReceived || manuallySelected) return;
+      if (message.locale !== 'en' && message.locale !== 'zh') return;
+      preferenceReceived = true;
+      applyLocale(message.locale);
+    });
+    applyLocale('en');
+    parent.postMessage({ pluginMessage: { type: 'load-language' } }, '*');
     function setupEnergyField() {
       const canvas = document.getElementById('ambient');
       const context = canvas.getContext('2d');
@@ -200,21 +277,23 @@
     }
     setupEnergyField();
     function validate(value) {
-      if (!value) return '请先粘贴 Figma 设计链接。';
+      if (!value) return 'EMPTY_URL';
       try {
         const url = new URL(value);
-        if (url.protocol !== 'https:' || !['figma.com', 'www.figma.com'].includes(url.hostname) || url.username || url.password || url.port || !/^\/(design|file|proto)\/[a-zA-Z0-9]{5,128}(\/[^/]*)?\/?$/.test(url.pathname)) return '请输入有效的 Figma 设计链接。';
+        if (url.protocol !== 'https:' || !['figma.com', 'www.figma.com'].includes(url.hostname) || url.username || url.password || url.port || !/^\/(design|file|proto)\/[a-zA-Z0-9]{5,128}(\/[^/]*)?\/?$/.test(url.pathname)) return 'INVALID_URL';
         const nodes = url.searchParams.getAll('node-id');
-        if (!nodes.length) return '链接中没有选区，请复制指向选区的链接。';
-        if (nodes.length !== 1 || !/^\d{1,20}[:-]\d{1,20}$/.test(nodes[0]) || nodes[0].replace('-', ':') === '0:0') return '请选择一个画板或图层，再复制其链接。';
+        if (!nodes.length) return 'NODE_REQUIRED';
+        if (nodes.length !== 1 || !/^\d{1,20}[:-]\d{1,20}$/.test(nodes[0]) || nodes[0].replace('-', ':') === '0:0') return 'SINGLE_NODE_REQUIRED';
         return '';
-      } catch (_) { return '请输入有效的 Figma 设计链接。'; }
+      } catch (_) { return 'INVALID_URL'; }
     }
-    input.addEventListener('input', () => { error.textContent = ''; input.removeAttribute('aria-invalid'); });
+    input.addEventListener('input', () => { errorCode = ''; error.textContent = ''; input.removeAttribute('aria-invalid'); });
     form.addEventListener('submit', event => {
       input.value = input.value.trim();
-      const message = validate(input.value);
-      if (message) { event.preventDefault(); error.textContent = message; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+      errorCode = validate(input.value);
+      error.textContent = errorCode ? translations[locale].errors[errorCode] : '';
+      if (errorCode) { event.preventDefault(); input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+      input.removeAttribute('aria-invalid');
     });
   </script>
 </body>

@@ -28,6 +28,8 @@ function createHarness({ reducedMotion = false, canvasAvailable = true } = {}) {
   let resize;
   let keyboardFocus = false;
   const frames = new Map();
+  const messages = [];
+  const parent = { postMessage: payload => messages.push(payload.pluginMessage) };
   const rect = { left: 30, top: 350, width: 340, height: 52 };
   const attributes = new Map();
   const scene = { translations: [], ellipses: [] };
@@ -50,26 +52,34 @@ function createHarness({ reducedMotion = false, canvasAvailable = true } = {}) {
     focus() {},
   });
   const form = eventTarget({ querySelector: () => button });
+  const languageAttributes = new Map();
+  const language = eventTarget({ textContent: '', setAttribute: (key, value) => languageAttributes.set(key, value) });
   const elements = {
     generate: form,
     url: input,
     error: { textContent: '' },
     ambient: { getContext: () => canvasAvailable ? context : null },
+    language,
+    guide: { textContent: '', href: '' },
   };
+  for (const id of ['title-start', 'title-end', 'description', 'url-label', 'hint', 'generate-label', 'flow-text']) {
+    elements[id] = { textContent: '' };
+  }
   const document = eventTarget({
     hidden: false,
+    documentElement: { lang: 'en' },
     body: { style: { setProperty() {} } },
     getElementById: id => elements[id],
   });
   const motion = eventTarget({ matches: reducedMotion });
   const window = eventTarget({
     innerWidth: 400,
-    innerHeight: 500,
+    innerHeight: 560,
     devicePixelRatio: 2,
     matchMedia: () => motion,
   });
   vm.runInNewContext(script, {
-    document, window, URL,
+    document, window, parent, URL,
     requestAnimationFrame(callback) { const id = ++nextFrame; frames.set(id, callback); return id; },
     cancelAnimationFrame(id) { frames.delete(id); },
     ResizeObserver: class {
@@ -78,7 +88,14 @@ function createHarness({ reducedMotion = false, canvasAvailable = true } = {}) {
     },
   });
   return {
-    button, input, elements, attributes, document, motion, window, frames, scene, rect,
+    button, input, form, elements, attributes, document, motion, window, frames, scene, rect, messages, languageAttributes,
+    toggleLanguage() { language.dispatch('click'); },
+    selectLanguage(locale) {
+      if ((locale === 'en' || locale === 'zh') && document.documentElement.lang !== (locale === 'zh' ? 'zh-CN' : 'en')) language.dispatch('click');
+    },
+    receivePreference(locale, trusted = true) {
+      window.dispatch('message', { source: trusted ? parent : {}, data: { pluginMessage: { type: 'language-preference', locale } } });
+    },
     resize: () => resize(),
     focusButton() { keyboardFocus = true; button.dispatch('focus'); },
     tick(count) {
@@ -99,7 +116,11 @@ function createHarness({ reducedMotion = false, canvasAvailable = true } = {}) {
 }
 
 test('copy describes the production-code workflow without promising in-plugin code generation', () => {
-  assert.match(html, /从 Figma 到<br><span>生产级代码。<\/span>/);
+  assert.match(html, /<html lang="en">/);
+  assert.match(html, /id="title-start">From Figma to/);
+  assert.match(html, /id="title-end">production code\./);
+  assert.match(html, /'title-start': '从 Figma 到'/);
+  assert.match(html, /'title-end': '生产级代码。'/);
   assert.match(html, /FROM COMPONENTS TO ENTIRE DESIGNS/);
   assert.match(html, /让 AI 用更少的 token 理解整份设计稿/);
   assert.match(html, /无需逐页拆分/);
@@ -140,12 +161,92 @@ test('generation destination, auto-start, channel and guide remain explicit', ()
   for (const [, name, value] of html.matchAll(/<input type="hidden" name="([^"]+)" value="([^"]+)"/g)) {
     url.searchParams.set(name, value);
   }
-  assert.equal(url.origin + url.pathname, 'https://www.melonbuild.com/zh/generate');
+  assert.equal(url.origin + url.pathname, 'https://www.melonbuild.com/generate');
   assert.equal(new URL(url.href).searchParams.get('url'), selection);
   assert.equal(url.searchParams.get('auto'), '1');
   assert.equal(url.searchParams.get('channel'), 'figma_plugin');
   assert.match(html, /<form[^>]*method="get"[^>]*target="_blank"/);
-  assert.match(html, /href="https:\/\/www\.melonbuild\.com\/zh\/docs\?channel=figma_plugin" target="_blank" rel="noopener noreferrer"/);
+  assert.match(html, /href="https:\/\/www\.melonbuild\.com\/docs\?channel=figma_plugin" target="_blank" rel="noopener noreferrer"/);
+});
+
+test('first launch defaults to English without IP or language-detection requests', () => {
+  const app = createHarness();
+  assert.equal(app.document.documentElement.lang, 'en');
+  assert.equal(app.elements['generate-label'].textContent, 'Generate');
+  assert.equal(app.elements.language.textContent, '中文');
+  assert.equal(app.languageAttributes.get('aria-label'), 'Switch to Chinese');
+  assert.doesNotMatch(html, /<select|language-select/);
+  assert.equal(app.elements['url-label'].textContent, 'Figma design link');
+  assert.equal(app.form.action, 'https://www.melonbuild.com/generate');
+  assert.equal(app.elements.guide.href, 'https://www.melonbuild.com/docs?channel=figma_plugin');
+  assert.equal(app.messages.length, 1);
+  assert.equal(app.messages[0].type, 'load-language');
+  assert.doesNotMatch(script, /fetch\s*\(|XMLHttpRequest|navigator\.language|geolocation/);
+  const manifest = JSON.parse(fs.readFileSync(new URL('../manifest.json', import.meta.url), 'utf8'));
+  assert.deepEqual(manifest.networkAccess.allowedDomains, ['none']);
+});
+
+test('manual language changes translate all copy, preserve input and update destinations', () => {
+  const app = createHarness();
+  app.input.value = 'https://figma.com/design/abcde?node-id=12-34';
+  app.selectLanguage('zh');
+  assert.equal(app.document.documentElement.lang, 'zh-CN');
+  assert.equal(app.elements['title-start'].textContent, '从 Figma 到');
+  assert.equal(app.elements['title-end'].textContent, '生产级代码。');
+  assert.equal(app.elements['generate-label'].textContent, '一键生成');
+  assert.equal(app.elements['url-label'].textContent, 'Figma 设计稿链接');
+  assert.match(app.elements.description.textContent, /无需逐页拆分/);
+  assert.match(app.elements.hint.textContent, /选区链接/);
+  assert.match(app.elements['flow-text'].textContent, /将在浏览器中继续/);
+  assert.equal(app.elements.guide.textContent, '接入指南 ↗');
+  assert.equal(app.elements.language.textContent, 'English');
+  assert.equal(app.languageAttributes.get('aria-label'), '切换为英文');
+  assert.equal(app.languageAttributes.get('lang'), 'en');
+  assert.equal(app.form.action, 'https://www.melonbuild.com/zh/generate');
+  assert.equal(app.elements.guide.href, 'https://www.melonbuild.com/zh/docs?channel=figma_plugin');
+  assert.equal(app.input.value, 'https://figma.com/design/abcde?node-id=12-34');
+  assert.equal(app.messages.at(-1).type, 'save-language');
+  assert.equal(app.messages.at(-1).locale, 'zh');
+  app.selectLanguage('en');
+  assert.equal(app.elements['generate-label'].textContent, 'Generate');
+  assert.equal(app.form.action, 'https://www.melonbuild.com/generate');
+  assert.equal(app.messages.at(-1).locale, 'en');
+  assert.equal(app.elements.language.textContent, '中文');
+});
+
+test('validation errors follow language changes and clear when corrected', () => {
+  const app = createHarness();
+  assert.equal(app.submit('').error, 'Paste a Figma design link first.');
+  app.selectLanguage('zh');
+  assert.equal(app.elements.error.textContent, '请先粘贴 Figma 设计链接。');
+  app.selectLanguage('en');
+  assert.equal(app.elements.error.textContent, 'Paste a Figma design link first.');
+  assert.match(app.submit('https://figma.com/design/abcde').error, /no selection/);
+  app.selectLanguage('zh');
+  assert.match(app.elements.error.textContent, /没有选区/);
+  assert.equal(app.submit('https://figma.com/design/abcde?node-id=1-2').prevented, false);
+  assert.equal(app.elements.error.textContent, '');
+  assert.equal(app.attributes.has('aria-invalid'), false);
+});
+
+test('saved language loads once but never overrides a newer manual choice', () => {
+  const app = createHarness();
+  app.receivePreference('zh', false);
+  app.receivePreference('invalid');
+  assert.equal(app.document.documentElement.lang, 'en');
+  app.receivePreference('zh');
+  assert.equal(app.document.documentElement.lang, 'zh-CN');
+  assert.equal(app.messages.length, 1, 'loading a preference must not write it back');
+  app.receivePreference('en');
+  assert.equal(app.document.documentElement.lang, 'zh-CN');
+  const race = createHarness();
+  race.selectLanguage('zh');
+  race.selectLanguage('en');
+  race.receivePreference('zh');
+  assert.equal(race.document.documentElement.lang, 'en');
+  race.selectLanguage('invalid');
+  assert.equal(race.document.documentElement.lang, 'en');
+  assert.equal(race.messages.length, 3);
 });
 
 test('selection links are validated and valid links are trimmed', () => {
@@ -179,10 +280,10 @@ test('transparent button reuses the same background scene throughout hover', () 
   assert.match(html, /button\{[^}]*background:transparent/);
   const app = createHarness();
   app.tick(10);
-  assert.deepEqual(app.scene.translations[0], [260, 140]);
+  assert.deepEqual(app.scene.translations[0], [260, 156.8]);
   app.button.dispatch('pointerenter', { pointerType: 'mouse' });
   app.tick(1);
-  assert.ok(app.scene.translations[0][1] > 140 && app.scene.translations[0][1] < 376);
+  assert.ok(app.scene.translations[0][1] > 156.8 && app.scene.translations[0][1] < 376);
   app.tick(130);
   assert.deepEqual(app.scene.translations[0], [200, 376]);
   assert.equal(app.scene.ellipses.length, 12);
@@ -192,7 +293,7 @@ test('transparent button reuses the same background scene throughout hover', () 
   assert.equal(app.frames.size, 1);
   app.button.dispatch('pointerleave');
   app.tick(160);
-  assert.deepEqual(app.scene.translations[0], [260, 140]);
+  assert.deepEqual(app.scene.translations[0], [260, 156.8]);
 });
 
 test('background tracks layout changes, keyboard focus and ignores touch hover', () => {
@@ -200,7 +301,7 @@ test('background tracks layout changes, keyboard focus and ignores touch hover',
   app.tick(10);
   app.button.dispatch('pointerenter', { pointerType: 'touch' });
   app.tick(30);
-  assert.deepEqual(app.scene.translations[0], [260, 140]);
+  assert.deepEqual(app.scene.translations[0], [260, 156.8]);
   app.focusButton();
   app.tick(140);
   assert.deepEqual(app.scene.translations[0], [200, 376]);
@@ -210,7 +311,7 @@ test('background tracks layout changes, keyboard focus and ignores touch hover',
   assert.deepEqual(app.scene.translations[0], [200, 406]);
   app.button.dispatch('blur');
   app.tick(160);
-  assert.deepEqual(app.scene.translations[0], [260, 140]);
+  assert.deepEqual(app.scene.translations[0], [260, 156.8]);
 });
 
 test('animation pauses when hidden and respects reduced-motion changes', () => {

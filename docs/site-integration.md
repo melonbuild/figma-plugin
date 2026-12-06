@@ -5,10 +5,13 @@
 插件通过用户主动提交表单，在浏览器打开：
 
 ```text
-https://www.melonbuild.com/zh/generate?url=<URL 编码后的 Figma 选区链接>&auto=1&channel=figma_plugin
+英文：https://www.melonbuild.com/generate?url=<URL 编码后的 Figma 选区链接>&auto=1&channel=figma_plugin
+中文：https://www.melonbuild.com/zh/generate?url=<URL 编码后的 Figma 选区链接>&auto=1&channel=figma_plugin
 ```
 
 `url` 是用户输入的完整 Figma 链接，`auto=1` 表示用户希望立即生成，`channel=figma_plugin` 标识插件来源。插件使用 GET 表单，由浏览器编码参数。链接可能包含设计文件标识，应避免将完整 URL 写入分析事件、服务端访问日志或外部统计；审查部署层日志与隐私说明。必要时可另行设计不将链接放入查询字符串的安全传递方案。
+
+首次打开插件默认英文，用户可通过右上角按钮切换中英文，选择使用 `figma.clientStorage` 在本机保存。插件不使用 IP 定位或第三方检测接口。生成页与文档路径跟随当前语言，`url`、`auto` 和 `channel` 的含义不变。
 
 ## 官网对接约定
 
